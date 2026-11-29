@@ -181,6 +181,36 @@ button {
     object-position: center 35%;
     clip-path: polygon(50% 95%, 12% 59%, 3% 43%, 3% 29%, 10% 16%, 23% 9%, 37% 13%, 50% 29%, 63% 13%, 77% 9%, 90% 16%, 97% 29%, 97% 43%, 88% 59%);
 }
+.moni-photo-area {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 25px auto;
+    text-align: center;
+}
+.moni-heart-frame {
+    position: relative;
+    width: min(290px, 78vw);
+    height: 270px;
+    margin: 15px auto;
+    background: linear-gradient(135deg, #ff9bbd, #d91e62, #ffcadb);
+    filter: drop-shadow(0 8px 14px rgba(190,35,90,.3));
+    clip-path: polygon(50% 96%, 8% 60%, 2% 44%, 3% 28%, 13% 13%, 29% 8%, 43% 15%, 50% 28%, 57% 15%, 71% 8%, 87% 13%, 97% 28%, 98% 44%, 92% 60%);
+    overflow: hidden;
+}
+.moni-heart-photo {
+    position: absolute;
+    inset: 8px;
+    width: calc(100% - 16px);
+    height: calc(100% - 16px);
+    object-fit: contain;
+    object-position: center center;
+    display: block;
+    background: #fff0f5;
+    clip-path: polygon(50% 96%, 8% 60%, 2% 44%, 3% 28%, 13% 13%, 29% 8%, 43% 15%, 50% 28%, 57% 15%, 71% 8%, 87% 13%, 97% 28%, 98% 44%, 92% 60%);
+}
 </style>
 </head>
 
@@ -267,6 +297,12 @@ button {
     </div>
     <p>My favourite person, my sweetest Moni ❤️</p>
 </div>
+<div class="moni-photo-area">
+    <div class="moni-heart-frame">
+        <img src="moni38.jpeg" alt="A special picture for Moni" class="moni-heart-photo">
+    </div>
+    <p>My favourite person, my sweetest Moni ❤️</p>
+</div>
 <h1>I LOVE YOU, MONI!</h1>
     <h2>I LOVE YOU SO MUCH! 🥺</h2>
     <p>No matter what, you are very special to me.
@@ -324,6 +360,7 @@ setInterval(createHeart,900);
 
 </body>
 </html>
+
 
 
 
