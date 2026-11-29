@@ -116,6 +116,50 @@ button {
     h2 { font-size: 27px; }
     .letter p { font-size: 16px; }
 }
+.reply-box {
+    margin: 30px auto 0;
+    padding: 22px 18px;
+    background: #fce7ef;
+    border-radius: 20px;
+    border: 1px solid #f0c4d4;
+    max-width: 600px;
+}
+.reply-box textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #e8b8ca;
+    border-radius: 12px;
+    resize: vertical;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    background: white;
+    color: #653448;
+}
+#replyStatus {
+    font-size: 14px;
+    font-weight: bold;
+}
+.moni-photo-area {
+    margin: 28px auto;
+    text-align: center;
+}
+.moni-heart-frame {
+    width: min(270px, 75vw);
+    aspect-ratio: 1 / 1;
+    margin: 20px auto;
+    padding: 9px;
+    background: linear-gradient(135deg, #ff9bbd, #d91e62, #ffcadb);
+    filter: drop-shadow(0 8px 14px rgba(190, 35, 90, .3));
+    clip-path: polygon(50% 95%, 12% 59%, 3% 43%, 3% 29%, 10% 16%, 23% 9%, 37% 13%, 50% 29%, 63% 13%, 77% 9%, 90% 16%, 97% 29%, 97% 43%, 88% 59%);
+}
+.moni-heart-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    clip-path: polygon(50% 95%, 12% 59%, 3% 43%, 3% 29%, 10% 16%, 23% 9%, 37% 13%, 50% 29%, 63% 13%, 77% 9%, 90% 16%, 97% 29%, 97% 43%, 88% 59%);
+}
 </style>
 </head>
 
@@ -188,6 +232,12 @@ button {
 
 <!-- SCREEN 4 -->
 <section class="screen" id="love">
+<div class="moni-photo-area">
+    <div class="moni-heart-frame">
+        <img src="moni38.jpeg" alt="A special picture for Moni" class="moni-heart-photo">
+    </div>
+    <p>My favourite person, my sweetest Moni ❤️</p>
+</div>
     <p>❤️ A MESSAGE FROM PANDU ❤️</p>
     <div class="heart">❤️</div>
     <h1>I LOVE YOU, MONI!</h1>
@@ -198,6 +248,18 @@ button {
     <button onclick="showScreen('welcome')">
         See My Surprise Again
     </button>
+
+<div class="reply-box">
+    <h2>Moni, I Want to Hear From You ❤️</h2>
+    <p>Your words mean a lot to me. Please tell Pandu what's in your heart.</p>
+    <form id="replyForm">
+        <textarea id="moniMessage"
+            placeholder="Dear Pandu... ❤️ Write your reply here..."
+            maxlength="2000" required rows="6"></textarea>
+        <button type="submit" id="replyButton">Send My Reply ❤️</button>
+        <p id="replyStatus" aria-live="polite"></p>
+    </form>
+</div>
 </section>
 
 </div>
@@ -235,3 +297,6 @@ setInterval(createHeart,900);
 
 </body>
 </html>
+
+
+
