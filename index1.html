@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sweetest Moni ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #ffe0ec, #fff0f5, #ffd6e7);
+    color: #8b1745;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 18px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    animation: fadeIn 0.8s ease;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    margin: 18px 0;
+}
+
+h2 {
+    margin: 15px 0;
+}
+
+p {
+    line-height: 1.8;
+    font-size: 1.05rem;
+    margin: 10px 0;
+}
+
+button {
+    border: none;
+    background: linear-gradient(135deg, #ff4f87, #d81b60);
+    color: white;
+    padding: 14px 27px;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 22px;
+    box-shadow: 0 5px 15px #d81b6040;
+}
+
+button:hover {
+    transform: scale(1.04);
+}
+
+.gift {
+    font-size: 100px;
+    margin: 25px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-12px); }
+}
+
+.letter {
+    width: 100%;
+    max-width: 650px;
+    background: #ffffffd9;
+    padding: 28px 23px;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px #a51b5030;
+    text-align: left;
+}
+
+.letter p {
+    margin: 14px 0;
+}
+
+.reason {
+    background: #fff0f5;
+    padding: 13px;
+    border-radius: 12px;
+    margin: 12px 0;
+}
+
+.surprise-card {
+    max-width: 600px;
+    background: #ffffffd9;
+    border-radius: 24px;
+    padding: 30px 22px;
+    box-shadow: 0 8px 30px #a51b5030;
+}
+
+.photo-heart {
+    width: min(75vw, 300px);
+    aspect-ratio: 1 / 1;
+    margin: 25px auto;
+    overflow: hidden;
+    clip-path: polygon(
+        50% 94%,
+        8% 55%,
+        2% 40%,
+        5% 25%,
+        16% 12%,
+        30% 8%,
+        43% 16%,
+        50% 26%,
+        57% 16%,
+        70% 8%,
+        84% 12%,
+        95% 25%,
+        98% 40%,
+        92% 55%
+    );
+    filter: drop-shadow(0 8px 12px #c2185b55);
+}
+
+.photo-heart img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.signature {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+.reply-box {
+    width: 100%;
+    max-width: 600px;
+    background: #ffffffdf;
+    padding: 25px 20px;
+    margin: 35px auto 10px;
+    border-radius: 20px;
+    box-shadow: 0 6px 25px #a51b5025;
+}
+
+textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: 15px;
+    border: 2px solid #f5a4c1;
+    border-radius: 14px;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    resize: vertical;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: #d81b60;
+}
+
+#replyStatus {
+    font-size: 0.95rem;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    color: #f06292;
+    opacity: 0.55;
+    pointer-events: none;
+    animation: floatUp 9s linear infinite;
+    z-index: -1;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0) rotate(0deg); opacity: 0; }
+    15% { opacity: 0.6; }
+    to { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
+}
+
+@media (max-width: 480px) {
+    .letter, .surprise-card, .reply-box {
+        padding: 22px 17px;
+    }
+
+    p {
+        font-size: 1rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1: GIFT OPENING -->
+<section class="screen active" id="welcome">
+    <p>For someone very special ❤️</p>
+    <h1>Hey Moni ❤️</h1>
+    <div class="gift">🎁</div>
+    <h2>I have something for you...</h2>
+    <p>Open this little gift from your Pandu.</p>
+    <button onclick="showScreen('letter')">Open Your Gift 🎀</button>
+</section>
+
+<!-- SCREEN 2: APOLOGY LETTER -->
+<section class="screen" id="letter">
+    <div class="letter">
+        <h1 style="text-align:center;">I'm Sorry, Moni ❤️</h1>
+
+        <p>My favourite person, my sweetest Moni ❤️</p>
+
+        <p>Sorry ninnu baadhapettinanduku. I never wanted to hurt you.
+        Naa valla nuvvu feel ayyi unte, from the bottom of my heart, I'm sorry.</p>
+
+        <div class="reason">
+            <strong>1. I'm sorry for hurting you.</strong>
+            <p>Sometimes naa words or actions valla neeku baadha kaligi undachu.
+            I never wanted that.</p>
+        </div>
+
+        <div class="reason">
+            <strong>2. I'm sorry for blocking and unblocking.</strong>
+            <p>That was not the right way to handle things.
+            I should have understood you better.</p>
+        </div>
+
+        <div class="reason">
+            <strong>3. I'm sorry if I disturbed you.</strong>
+            <p>Ninnu disturb cheyyali ani naa intention kaadu.
+            I just miss talking to you.</p>
+        </div>
+
+        <div class="reason">
+            <strong>4. Please forgive me.</strong>
+            <p>Please naatho appudappudu maatlaadu.
+            I genuinely miss our conversations.</p>
+        </div>
+
+        <p>Naaku oka chinna dream undhi...
+        India ki vachinappudu neetho kalisi oka long drive ki vellali.
+        Kakinada beach daggara time spend cheyyali.
+        Neetho beautiful memories create chesukovali.</p>
+
+        <p>I don't expect everything to become perfect immediately.
+        I just hope we can understand each other and smile again.</p>
+
+        <p style="text-align:center; font-weight:bold;">
+            Once again, I'm truly sorry, Moni ❤️
+        </p>
+    </div>
+
+    <button onclick="showScreen('surprise')">One More Thing For You ❤️</button>
+</section>
+
+<!-- SCREEN 3: SURPRISE -->
+<section class="screen" id="surprise">
+    <div class="surprise-card">
+        <h1>One More Thing For You ❤️</h1>
+        <p>There is something I want you to remember...</p>
+        <h2>You are very special to me, Moni.</h2>
+        <p>Your smile, your happiness and the memories we share
+        mean a lot to me.</p>
+        <p>Whatever happens, I will always wish good things for you.</p>
+    </div>
+
+    <button onclick="showScreen('love')">Open My Last Surprise 💌</button>
+</section>
+
+<!-- SCREEN 4: FINAL LOVE PAGE -->
+<section class="screen" id="love">
+    <p>❤️ A MESSAGE FROM PANDU ❤️</p>
+
+    <h2>My favourite person, my sweetest Moni ❤️</h2>
+
+    <!-- ONLY ONE PHOTO -->
+    <div class="photo-heart">
+        <img src="moni38.jpeg" alt="A special picture for Moni">
+    </div>
+
+    <h1>I LOVE YOU, MONI!</h1>
+    <h2>I LOVE YOU SO MUCH! 🥺</h2>
+
+    <p>No matter what, you are very special to me.
+    I hope we can smile, talk and make more beautiful memories together.</p>
+
+    <p class="signature">Forever your Pandu ❤️</p>
+
+    <button onclick="showScreen('welcome')">See My Surprise Again</button>
+
+    <!-- REPLY FORM -->
+    <div class="reply-box">
+        <h2>Moni, I Want to Hear From You ❤️</h2>
+        <p>Your words mean a lot to me. Please tell Pandu what's in your heart.</p>
+
+        <form id="replyForm">
+            <textarea
+                id="moniMessage"
+                placeholder="Dear Pandu... ❤️ Write your reply here..."
+                maxlength="2000"
+                required></textarea>
+
+            <button type="submit" id="replyButton">Send My Reply ❤️</button>
+            <p id="replyStatus" aria-live="polite"></p>
+        </form>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="reply-config.js"></script>
+
+<script>
+function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(function(screen) {
+        screen.classList.remove('active');
+    });
+
+    document.getElementById(screenId).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Floating hearts
+function createFloatingHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'floating-heart';
+    heart.textContent = '♥';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (15 + Math.random() * 22) + 'px';
+    heart.style.animationDuration = (6 + Math.random() * 5) + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+        heart.remove();
+    }, 11000);
+}
+
+setInterval(createFloatingHeart, 700);
+
+// Reply form
+const replyForm = document.getElementById('replyForm');
+
+replyForm.addEventListener('submit', async function(event) {
+    event.preventDefault();
+
+    const messageBox = document.getElementById('moniMessage');
+    const status = document.getElementById('replyStatus');
+    const button = document.getElementById('replyButton');
+    const message = messageBox.value.trim();
+
+    if (!message) {
+        status.textContent = 'Please write your message first ❤️';
+        return;
+    }
+
+    const url = window.MONI_SUPABASE_URL;
+    const key = window.MONI_SUPABASE_PUBLISHABLE_KEY;
+
+    if (!url || !key ||
+        url.includes('PASTE_YOUR') ||
+        key.includes('PASTE_YOUR') ||
+        !window.supabase) {
+        status.textContent = 'Reply service is not configured yet.';
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = 'Sending...';
+
+    try {
+        const client = window.supabase.createClient(url, key);
+
+        const { error } = await client
+            .from('moni_replies')
+            .insert([{ message: message }]);
+
+        if (error) throw error;
+
+        status.textContent = 'Your reply has been sent to Pandu ❤️';
+        messageBox.value = '';
+    } catch (error) {
+        console.error(error);
+        status.textContent = 'Sorry, your reply could not be sent. Please try again.';
+    } finally {
+        button.disabled = false;
+        button.textContent = 'Send My Reply ❤️';
+    }
+});
+</script>
+
+</body>
+</html>
