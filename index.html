@@ -1,0 +1,237 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for Moni ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg,#fce8ef,#f5c8d9,#fbeaf0);
+    color: #653448;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    background: rgba(255,249,251,.95);
+    padding: 35px 25px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px #a92e5d25;
+}
+
+.screen { display: none; }
+.screen.active { display: block; animation: appear .6s ease; }
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1,h2 { color: #a92e5d; }
+
+h1 { font-size: 42px; }
+h2 { font-size: 30px; }
+
+p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.gift {
+    font-size: 110px;
+    margin: 20px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-10px); }
+}
+
+button {
+    background: linear-gradient(135deg,#d94f7d,#ad2e60);
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.letter {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: left;
+    border: 1px solid #f0d6df;
+}
+
+.letter p { font-size: 17px; }
+
+.heart {
+    font-size: 130px;
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.15); }
+}
+
+.signature {
+    color: #a92e5d;
+    font-style: italic;
+    font-size: 23px;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    color: #d94f7d;
+    animation: floatUp 9s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(40deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width:480px) {
+    .container { padding: 25px 18px; }
+    h1 { font-size: 34px; }
+    h2 { font-size: 27px; }
+    .letter p { font-size: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- SCREEN 1 -->
+<section class="screen active" id="welcome">
+    <p>✨ A LITTLE SURPRISE MADE JUST FOR YOU ✨</p>
+    <div class="gift">🎁</div>
+    <h1>Hey Moni ❤️</h1>
+    <p>Something special is waiting for you...</p>
+    <p>Will you open your little gift? 🥺</p>
+    <button onclick="showScreen('sorry')">Open Your Gift 🎀</button>
+    <p>Made with love by Pandu</p>
+</section>
+
+<!-- SCREEN 2 -->
+<section class="screen" id="sorry">
+    <p>💌 FROM MY HEART TO YOURS 💌</p>
+    <h2>I'm Really Sorry, Moni ❤️</h2>
+
+    <div class="letter">
+        <p><b>1.</b> Sorry ninnu baadhapettinanduku. 🥺</p>
+
+        <p><b>2.</b> Sorry ninnu block chesinanduku.
+        Ee vele ninnu unblock chesanu.</p>
+
+        <p><b>3.</b> Monna nuvvu "cheyyaledhu, kaali ledhu"
+        ani cheppinappudu naaku kopam vachindi.
+        Sudden ga edo kolpoyinattu anipinchindi.
+        At least "sorry, Pandu" ani chepthav anukunna.
+        Appatike nenu chaala disturbed ga unna.</p>
+
+        <p><b>4.</b> Sorry... Sorry... Sorry... ❤️</p>
+
+        <hr>
+
+        <p>Please naatho appudappudu maatlaadu.
+        Nuvvu naatho maatlaadakapothe naa mind motham
+        disturb aipothundi.</p>
+
+        <p>Ee vele naaku oka kala vachindi.
+        Nenu sudden ga India vachanu.
+        Ninnu gattiga hug chesukunna.
+        Tarvatha manam bandi meedha Kakinada beach ki vellam.
+        Chaala saradaga long drive ki vellinattu anipinchindi.</p>
+
+        <p>Aa moment nijamaithe entha baaguntundo kada! 🥺❤️</p>
+    </div>
+
+    <p class="signature">With love, Pandu</p>
+
+    <button onclick="showScreen('surprise')">
+        One More Thing For You ❤️
+    </button>
+</section>
+
+<!-- SCREEN 3 -->
+<section class="screen" id="surprise">
+    <p>✨ JUST ONE MORE LITTLE THING ✨</p>
+    <h2>Moni, this is for you ❤️</h2>
+    <div class="gift">💝</div>
+    <p>There's something I want you to know...</p>
+    <button onclick="showScreen('love')">
+        Open My Heart ❤️
+    </button>
+</section>
+
+<!-- SCREEN 4 -->
+<section class="screen" id="love">
+    <p>❤️ A MESSAGE FROM PANDU ❤️</p>
+    <div class="heart">❤️</div>
+    <h1>I LOVE YOU, MONI!</h1>
+    <h2>I LOVE YOU SO MUCH! 🥺</h2>
+    <p>No matter what, you are very special to me.
+    I hope we can smile, talk and make more beautiful memories together.</p>
+    <p class="signature">Forever your Pandu ❤️</p>
+    <button onclick="showScreen('welcome')">
+        See My Surprise Again
+    </button>
+</section>
+
+</div>
+
+<script>
+function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => {
+        s.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+
+    if(id === 'love') {
+        for(let i=0;i<25;i++) {
+            setTimeout(createHeart,i*100);
+        }
+    }
+}
+
+function createHeart() {
+    const heart = document.createElement('span');
+    heart.className = 'floating-heart';
+    heart.innerHTML = '♥';
+    heart.style.left = Math.random()*100 + 'vw';
+    heart.style.fontSize = (15+Math.random()*25)+'px';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(),9000);
+}
+
+setInterval(createHeart,900);
+</script>
+
+</body>
+</html>
